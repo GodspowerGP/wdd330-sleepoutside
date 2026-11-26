@@ -91,6 +91,41 @@ export function getItemUnitPrice(item) {
   return Number(item?.FinalPrice) || Number(item?.ListPrice) || 0;
 }
 
+export function calculateDiscount(suggestedPrice, finalPrice) {
+  const srp = Number(suggestedPrice) || 0;
+  const price = Number(finalPrice) || 0;
+  const rawDiscount = srp > price ? srp - price : 0;
+  const discountAmount = Number(rawDiscount.toFixed(2));
+  const discountPercent =
+    srp > price && srp > 0 ? Math.round((discountAmount / srp) * 100) : 0;
+
+  return {
+    suggestedPrice: srp,
+    finalPrice: price,
+    discountAmount,
+    discountPercent,
+    hasDiscount: discountAmount > 0,
+  };
+}
+
+export function getItemUnitSavings(item) {
+  const srp = Number(item?.SuggestedRetailPrice) || 0;
+  const price = getItemUnitPrice(item);
+  return srp > price ? Number((srp - price).toFixed(2)) : 0;
+}
+
+export function getCartSavingsTotal(cartItems) {
+  return normalizeCartItems(cartItems).reduce(
+    (sum, item) => sum + getItemUnitSavings(item) * item.quantity,
+    0,
+  );
+}
+
+export function formatCurrency(amount) {
+  const num = Number(amount) || 0;
+  return `$${num.toFixed(2)}`;
+}
+
 export function getCartTotalAmount(cartItems) {
   return normalizeCartItems(cartItems).reduce(
     (sum, item) => sum + getItemUnitPrice(item) * item.quantity,

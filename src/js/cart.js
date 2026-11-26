@@ -1,7 +1,10 @@
 import {
+  formatCurrency,
   getCartItems,
+  getCartSavingsTotal,
   getCartTotalAmount,
   getItemUnitPrice,
+  getItemUnitSavings,
   saveCartItems,
   updateCartCount,
   updateCartItemQuantity,
@@ -18,6 +21,8 @@ function escapeHtml(value) {
 function calculateCartTotal(cartItems) {
   const cartFooter = document.querySelector('.cart-footer');
   const totalAmountEl = document.querySelector('#cart-total-amount');
+  const savingsEl = document.querySelector('.cart-savings');
+  const savingsAmountEl = document.querySelector('#cart-savings-amount');
 
   if (!cartItems || cartItems.length === 0) {
     if (cartFooter) {
@@ -27,10 +32,21 @@ function calculateCartTotal(cartItems) {
   }
 
   const total = getCartTotalAmount(cartItems);
+  const totalSavings = getCartSavingsTotal(cartItems);
 
   if (totalAmountEl) {
-    totalAmountEl.textContent = `$${total.toFixed(2)}`;
+    totalAmountEl.textContent = formatCurrency(total);
   }
+
+  if (savingsEl && savingsAmountEl) {
+    if (totalSavings > 0) {
+      savingsAmountEl.textContent = formatCurrency(totalSavings);
+      savingsEl.classList.remove('hide');
+    } else {
+      savingsEl.classList.add('hide');
+    }
+  }
+
   if (cartFooter) {
     cartFooter.classList.remove('hide');
   }
@@ -41,11 +57,16 @@ function cartItemTemplate(item, index) {
     item.Colors && item.Colors[0] ? item.Colors[0].ColorName : '';
   const quantity = item.quantity || 1;
   const unitPrice = getItemUnitPrice(item);
+  const unitSavings = getItemUnitSavings(item);
   const lineTotal = (unitPrice * quantity).toFixed(2);
   const safeName = escapeHtml(item.Name);
   const unitPriceMarkup =
     quantity > 1
       ? `<span class="cart-card__unit-price">($${unitPrice.toFixed(2)} ea)</span>`
+      : '';
+  const unitSavingsMarkup =
+    unitSavings > 0
+      ? `<span class="cart-card__unit-savings" aria-label="Savings per item">Save $${unitSavings.toFixed(2)} ea</span>`
       : '';
 
   return `<li class="cart-card divider">
@@ -89,7 +110,10 @@ function cartItemTemplate(item, index) {
       aria-label="Increase quantity of ${safeName}"
     >+</button>
   </div>
-  <p class="cart-card__price">$${lineTotal}${unitPriceMarkup}</p>
+  <div class="cart-card__price">
+    <span class="cart-card__price-total">$${lineTotal}${unitPriceMarkup}</span>
+    ${unitSavingsMarkup}
+  </div>
 </li>`;
 }
 

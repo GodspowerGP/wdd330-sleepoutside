@@ -203,6 +203,81 @@ button {
   padding: 0.5em;
   border: 1px solid var(--light-grey);
   max-width: 250px;
+  position: relative;
+  overflow: hidden;
+}
+
+.discount-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: #c62828;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.discount-badge--detail {
+  position: static;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.75rem;
+}
+
+.product-card__pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.25rem 0;
+}
+
+.product-card__original-price,
+.product-price__original {
+  color: #767676;
+  font-size: 0.9em;
+  text-decoration: line-through;
+}
+
+.product-card__discount {
+  color: #2e7d32;
+  font-size: 0.85em;
+  font-weight: 600;
+  margin: 0.2rem 0 !important;
+}
+
+.product-detail__price-box {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  background-color: #f7f9f7;
+  border-left: 4px solid #2e7d32;
+  border-radius: 0 4px 4px 0;
+}
+
+.product-detail__retail {
+  margin: 0 0 0.25rem 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.product-detail__sale-price {
+  margin: 0 !important;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--tertiary-color);
+}
+
+.product-detail__savings {
+  margin: 0.35rem 0 0 0;
+  font-size: 0.95rem;
+  color: #2e7d32;
+  font-weight: 600;
 }
 
 .product-card h2,
@@ -366,13 +441,33 @@ button {
   color: #666;
 }
 
+.cart-card__unit-savings {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 600;
+  color: #2e7d32;
+}
+
 /* Cart total and footer styling */
 .cart-footer {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
   padding: 1.25em 1em;
   margin-top: 1.5em;
   border-top: 2px solid var(--primary-color);
+}
+
+.cart-savings {
+  font-size: 1.05em;
+  font-weight: 600;
+  color: #2e7d32;
+  margin: 0;
+}
+
+.cart-savings #cart-savings-amount {
+  margin-left: 0.25em;
 }
 
 .cart-total {
